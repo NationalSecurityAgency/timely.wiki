@@ -5,7 +5,7 @@
 ## Set the new release version
 1. mvn versions:set -DnewVersion=A.B.C
 2. find . -name pom.xml.versionsBackup -exec rm {} \;
-3. mvn clean verify
+3. mvn clean verify -Pcollectd
 4. git diff - verify only changes are to versions in pom
 5. git commit -a
 
