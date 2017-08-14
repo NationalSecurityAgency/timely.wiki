@@ -3,11 +3,14 @@
 2. git pull
 
 ## Set the new release version
+
 1. mvn versions:set -DnewVersion=A.B.C
 2. find . -name pom.xml.versionsBackup -exec rm {} \;
 3. mvn clean verify -Pcollectd
 4. git diff - verify only changes are to versions in pom
-5. git commit -a
+5. Update TIMELY_VERSION in server/Dockerfile and server/docker-compose.yml
+6. Update grafana App version in timely-app/dist/plugin.json - timely-app/plugin.json
+7. git commit -a
 
 ## Generate release notes based on closed issues
 
@@ -18,7 +21,9 @@
 1. mvn versions:set -DnewVersion=A.B.D-SNAPSHOT
 2. find . -name pom.xml.versionsBackup -exec rm {} \;
 3. git diff - verify only changes are to versions in pom
-4. git commit -a
+4. Update TIMELY_VERSION in server/Dockerfile and server/docker-compose.yml
+5. Update grafana App version in timely-app/dist/plugin.json - timely-app/plugin.json
+6. git commit -a
 
 ## Push changes
 1. git push
